@@ -12,7 +12,7 @@ and their supporting scripts and references, not account settings or machine sta
 | `licenses/` | Upstream MIT license notices | Microsoft and John Papa |
 
 The snapshot was taken on 2026-10-18. Skill versions are retained in their original frontmatter where provided.
-The ai-ready skill reports version 1.2.0; its installed plugin manifest reports 1.1.0.
+The ai-ready skill was updated to upstream version 1.4.0; any separately installed plugin is independent of this snapshot.
 These files are snapshots, not automatic subscriptions to upstream updates.
 
 No personal custom-agent definitions were present in `~/.copilot/agents/`, `~/.agents/agents/`,
