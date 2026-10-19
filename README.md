@@ -9,14 +9,15 @@ and their supporting scripts and references, not account settings or machine sta
 |---|---|---|
 | `.agents/skills/` | 28 Azure skills, including nested skills and supporting files | [microsoft/azure-skills](https://github.com/microsoft/azure-skills) |
 | `.copilot/skills/ai-ready/` | Standalone copy of the installed ai-ready plugin skill | [johnpapa/ai-ready](https://github.com/johnpapa/ai-ready) |
-| `licenses/` | Upstream MIT license notices | Microsoft and John Papa |
+| `.copilot/skills/` (others) | `prd`, `excalidraw-diagram-generator`, `microsoft-agent-framework`, `microsoft-docs` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `.copilot/agents/` | 9 custom agents (PRD, architecture, DevOps, GitHub Actions, Terraform AVM, and others) | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `licenses/` | Upstream MIT license notices | Microsoft, John Papa, and GitHub |
 
 The snapshot was taken on 2026-10-18. Skill versions are retained in their original frontmatter where provided.
 The ai-ready skill was updated to upstream version 1.4.0; any separately installed plugin is independent of this snapshot.
 These files are snapshots, not automatic subscriptions to upstream updates.
 
-No personal custom-agent definitions were present in `~/.copilot/agents/`, `~/.agents/agents/`,
-or `~/.claude/agents/` at export time. Built-in Copilot agents and built-in skills are supplied by
+Custom agents were added later from Awesome Copilot and live in `.copilot/agents/`. Built-in Copilot agents and built-in skills are supplied by
 Copilot itself and are not copied here. Project-specific agents and skills remain in their project repositories.
 
 ## Set up another Ubuntu or macOS machine
@@ -32,16 +33,16 @@ git clone https://github.com/travisnielsen/dotfiles.git ~/repos/dotfiles
 cd ~/repos/dotfiles
 ```
 
-Link the two personal skill locations using these commands on either operating system:
+Link the personal skill and agent locations using these commands on either operating system:
 
 ```bash
-for config in .agents .copilot; do
-  target="$HOME/$config/skills"
+for path in .agents/skills .copilot/skills .copilot/agents; do
+  target="$HOME/$path"
   if [ -e "$target" ] || [ -L "$target" ]; then
     printf 'Skipped existing path: %s\n' "$target" >&2
   else
-    mkdir -p "$HOME/$config"
-    ln -s "$PWD/$config/skills" "$target"
+    mkdir -p "$(dirname "$target")"
+    ln -s "$PWD/$path" "$target"
   fi
 done
 ```
@@ -87,9 +88,10 @@ Copilot settings. `.gitignore` restricts the tracked configuration locations and
 file types; it is not a substitute for reviewing every commit for secrets.
 
 The Azure skills retain their Microsoft MIT notice in `licenses/azure-skills-MIT.txt`;
-ai-ready retains John Papa's MIT notice in `licenses/ai-ready-MIT.txt`.
+ai-ready retains John Papa's MIT notice in `licenses/ai-ready-MIT.txt`;
+the Awesome Copilot items retain GitHub's MIT notice in `licenses/awesome-copilot-MIT.txt`.
 Any license notices already present inside skill directories are preserved.
 
-Created: a portable snapshot of 29 top-level skills and upstream notices. Skipped: built-in agents,
+Created: a portable snapshot of 33 top-level skills, 9 agents, and upstream notices. Skipped: built-in agents,
 built-in skills, project-specific configuration, and machine state. Next: clone on another machine,
 link the skill directories, and reload Copilot's skills.

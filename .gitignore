@@ -9,6 +9,7 @@
 !/.agents/skills/
 /.copilot/*
 !/.copilot/skills/
+!/.copilot/agents/
 
 .env
 .env.*
