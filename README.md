@@ -7,15 +7,24 @@ and their supporting scripts and references, not account settings or machine sta
 
 | Location | Contents | Upstream |
 |---|---|---|
-| `.agents/skills/` | 28 Azure skills, including nested skills and supporting files | [microsoft/azure-skills](https://github.com/microsoft/azure-skills) |
+| `.agents/skills/` | 25 top-level Azure skills, plus 5 nested skills and supporting files | [microsoft/azure-skills](https://github.com/microsoft/azure-skills) |
 | `.copilot/skills/ai-ready/` | Standalone copy of the installed ai-ready plugin skill | [johnpapa/ai-ready](https://github.com/johnpapa/ai-ready) |
 | `.copilot/skills/` (others) | `prd`, `excalidraw-diagram-generator`, `microsoft-agent-framework`, `microsoft-docs` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 | `.copilot/agents/` | 9 custom agents (PRD, architecture, DevOps, GitHub Actions, Terraform AVM, and others) | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 | `licenses/` | Upstream MIT license notices | Microsoft, John Papa, and GitHub |
 
-The snapshot was taken on 2026-10-18. Skill versions are retained in their original frontmatter where provided.
+The initial snapshot was taken on 2026-10-18. Skill versions are retained in their original frontmatter where provided.
 The ai-ready skill was updated to upstream version 1.4.0; any separately installed plugin is independent of this snapshot.
 These files are snapshots, not automatic subscriptions to upstream updates.
+
+On 2026-11-15, nine Azure skills were refreshed as complete directories: `azure-ai`, `azure-app-onboard`,
+`azure-app-onboard-prereq`, `azure-diagnostics`, `azure-upgrade`, `azure-validate`, `discover-azure-skills`,
+`microsoft-foundry`, and `python-appservice-deploy`. The companion skills `azure-prepare` and `azure-deploy`
+were also added, completing the `azure-prepare` -> `azure-validate` -> `azure-deploy` workflow.
+All eleven directories match [Azure Skills commit `968f7bf`](https://github.com/microsoft/azure-skills/commit/968f7bfaa01672e782dae2c6bab4fb9505ae047a),
+including supporting assets and upstream removals/renames. App Onboard's internal phase documents now use
+`PHASE.md` rather than `SKILL.md`. Eight missing Excalidraw templates were restored from
+[Awesome Copilot commit `8ecd5b1`](https://github.com/github/awesome-copilot/commit/8ecd5b17f02fe5fbebf35eccd1867265eded811f).
 
 Custom agents were added later from Awesome Copilot and live in `.copilot/agents/`. Built-in Copilot agents and built-in skills are supplied by
 Copilot itself and are not copied here. Project-specific agents and skills remain in their project repositories.
@@ -49,7 +58,7 @@ done
 
 Run the link commands from the repository root. They skip existing directories and links, including broken
 links, rather than replacing them. If a destination was skipped, inspect and back it up or merge its skills
-first; do not delete or overwrite it blindly. No links were installed on the original machine.
+first; do not delete or overwrite it blindly. These links are now installed on the original Ubuntu machine.
 The commands avoid GNU-only `ln` options, so macOS does not need GNU coreutils.
 
 The ai-ready copy works as a personal skill without installing its plugin. If that plugin is already
@@ -77,8 +86,8 @@ git -C ~/repos/dotfiles pull --ff-only
 ```
 
 Then reload skills in Copilot. Commit or otherwise preserve local edits before pulling.
-The original Ubuntu installation still uses its original skill directories, so edits there do not
-automatically update this snapshot.
+The original Ubuntu installation now uses these links, so edits to its personal skills and agents
+update this checkout directly.
 
 ## Exclusions and licenses
 
@@ -92,6 +101,6 @@ ai-ready retains John Papa's MIT notice in `licenses/ai-ready-MIT.txt`;
 the Awesome Copilot items retain GitHub's MIT notice in `licenses/awesome-copilot-MIT.txt`.
 Any license notices already present inside skill directories are preserved.
 
-Created: a portable snapshot of 33 top-level skills, 9 agents, and upstream notices. Skipped: built-in agents,
+Created: a portable snapshot of 30 top-level skills (35 including nested skills), 9 agents, and upstream notices. Skipped: built-in agents,
 built-in skills, project-specific configuration, and machine state. Next: clone on another machine,
 link the skill directories, and reload Copilot's skills.
