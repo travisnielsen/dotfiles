@@ -11,6 +11,8 @@ and their supporting scripts and references, not account settings or machine sta
 | `.copilot/skills/ai-ready/` | Standalone copy of the installed ai-ready plugin skill | [johnpapa/ai-ready](https://github.com/johnpapa/ai-ready) |
 | `.copilot/skills/` (others) | `prd`, `excalidraw-diagram-generator`, `microsoft-agent-framework`, `microsoft-docs` | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
 | `.copilot/agents/` | 9 custom agents (PRD, architecture, DevOps, GitHub Actions, Terraform AVM, and others) | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
+| `.copilot/skills/` and `.copilot/agents/gh-project-assistant.agent.md` | 6 GH Project Assistant skills and 1 agent for planning, deployment, and ongoing Project maintenance | Imported from the personal `gh-project-creator` repository |
+| `docs/gh-project-assistant/` | GH Project Assistant setup, workflow, and migration documentation | Maintained here |
 | `licenses/` | Upstream MIT license notices | Microsoft, John Papa, and GitHub |
 
 The initial snapshot was taken on 2026-10-18. Skill versions are retained in their original frontmatter where provided.
@@ -26,7 +28,7 @@ including supporting assets and upstream removals/renames. App Onboard's interna
 `PHASE.md` rather than `SKILL.md`. Eight missing Excalidraw templates were restored from
 [Awesome Copilot commit `8ecd5b1`](https://github.com/github/awesome-copilot/commit/8ecd5b17f02fe5fbebf35eccd1867265eded811f).
 
-Custom agents were added later from Awesome Copilot and live in `.copilot/agents/`. Built-in Copilot agents and built-in skills are supplied by
+Custom agents from Awesome Copilot and GH Project Assistant live in `.copilot/agents/`. Built-in Copilot agents and built-in skills are supplied by
 Copilot itself and are not copied here. Project-specific agents and skills remain in their project repositories.
 
 ## Set up another Ubuntu or macOS machine
@@ -91,7 +93,7 @@ update this checkout directly.
 
 ## Exclusions and licenses
 
-Only skills and their supporting resources were copied. This repository does not export credentials,
+Only skills, agents, and their supporting resources/documentation are included. This repository does not export credentials,
 authentication files, session history, databases, permissions, MCP configuration, hooks, or general
 Copilot settings. `.gitignore` restricts the tracked configuration locations and ignores common secret
 file types; it is not a substitute for reviewing every commit for secrets.
@@ -101,6 +103,22 @@ ai-ready retains John Papa's MIT notice in `licenses/ai-ready-MIT.txt`;
 the Awesome Copilot items retain GitHub's MIT notice in `licenses/awesome-copilot-MIT.txt`.
 Any license notices already present inside skill directories are preserved.
 
-Created: a portable snapshot of 30 top-level skills (35 including nested skills), 9 agents, and upstream notices. Skipped: built-in agents,
+## GH Project Assistant
+
+[GH Project Assistant](docs/gh-project-assistant/README.md) integrates the former
+`gh-project-creator` framework as six personal skills and the `gh-project-assistant`
+agent. It covers backlog planning and deployment, test traceability, Epic-field
+maintenance, parent-link repair, and staged issue transfers in existing GitHub
+Projects. Other metadata changes are inspected and proposed through `gh` when no
+packaged tool covers them; remote writes require a preview and user confirmation.
+
+The existing setup links install these additions automatically. Python tools
+require an isolated environment and the documented dependencies; installing a
+skill does not install its dependencies. Work in the target project's workspace:
+keep requirements and generated reports there, not in this checkout.
+See the [setup and migration guide](docs/gh-project-assistant/README.md) for
+commands, safety rules, provenance, and intentional CLI changes.
+
+Current inventory: 36 top-level skills (41 including nested skills), 10 agents, and upstream notices. Skipped: built-in agents,
 built-in skills, project-specific configuration, and machine state. Next: clone on another machine,
 link the skill directories, and reload Copilot's skills.
