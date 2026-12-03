@@ -1,0 +1,116 @@
+name: User Story
+description: Create a User Story work item derived from projects/backlog-assistant/output/delivery.yaml
+title: "[Story] "
+labels: ["type:story", "factory:planning"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for User Story work items sourced from `projects/backlog-assistant/output/delivery.yaml`.
+        Keep IDs, phase metadata, and evidence aligned with `projects/backlog-assistant/output/delivery.yaml`.
+
+  - type: input
+    id: story_id
+    attributes:
+      label: Story ID
+      description: Stable source ID from delivery.yaml (for example E2-F1-S1)
+      placeholder: E2-F1-S1
+    validations:
+      required: true
+
+  - type: input
+    id: parent_feature_id
+    attributes:
+      label: Parent Feature ID
+      description: Parent feature ID from delivery.yaml (for example E2-F1)
+      placeholder: E2-F1
+    validations:
+      required: true
+
+  - type: input
+    id: parent_epic_name
+    attributes:
+      label: Parent Epic Name
+      description: Used to map Project field `Epic` for the parent feature
+      placeholder: My day, facilitated
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      options:
+        - platform
+        - orchestration
+        - experience
+        - intelligence
+    validations:
+      required: true
+
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      description: Delivery phase from delivery.yaml (for example 1, 2, 3)
+      placeholder: "1"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: data_carrying
+    attributes:
+      label: Data Carrying
+      options:
+        - "false"
+        - "true"
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Story summary from delivery.yaml
+      placeholder: Describe the story outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story Statement
+      description: As a / I want / so that statement when present
+      placeholder: As a ..., I want ..., so that ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist-ready and testable criteria
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / Source References
+      description: Source files/sections backing this story
+      placeholder: projects/backlog-assistant/output/delivery.yaml
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: traceability_checks
+    attributes:
+      label: Traceability Checks
+      options:
+        - label: I preserved the source story ID exactly as authored.
+          required: true
+        - label: I included source references for this story.
+          required: true

@@ -1,0 +1,97 @@
+name: Feature
+description: Create a Feature work item derived from projects/backlog-assistant/output/delivery.yaml
+title: "[Feature] "
+labels: ["type:feature", "factory:planning"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for Feature work items sourced from `projects/backlog-assistant/output/delivery.yaml`.
+        Keep IDs and traceability fields aligned with `projects/backlog-assistant/output/delivery.yaml`.
+
+  - type: input
+    id: feature_id
+    attributes:
+      label: Feature ID
+      description: Stable source ID from delivery.yaml (for example E2-F1)
+      placeholder: E2-F1
+    validations:
+      required: true
+
+  - type: input
+    id: epic_id
+    attributes:
+      label: Parent Epic ID
+      description: Parent epic ID from delivery.yaml (for example E2)
+      placeholder: E2
+    validations:
+      required: true
+
+  - type: input
+    id: epic_name
+    attributes:
+      label: Parent Epic Name
+      description: Used to map Project field `Epic`
+      placeholder: My day, facilitated
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      options:
+        - platform
+        - orchestration
+        - experience
+        - intelligence
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Outcome-focused summary from delivery.yaml feature node
+      placeholder: Describe the feature and expected outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Boundaries and key deliverables
+      placeholder: In scope / out of scope bullets.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist-ready and testable criteria
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / Source References
+      description: Source files/sections backing this feature
+      placeholder: projects/backlog-assistant/output/delivery.yaml
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: traceability_checks
+    attributes:
+      label: Traceability Checks
+      options:
+        - label: I preserved the source feature ID exactly as authored.
+          required: true
+        - label: I included source references for this feature.
+          required: true

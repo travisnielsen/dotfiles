@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "delivery.schema.json",
+  "title": "Delivery manifest",
+  "description": "Schema for the Epic -> Feature -> Story delivery source of record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "ado_process", "state_map", "epics"],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "ado_process": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_map": {
+      "$ref": "#/$defs/stateMap"
+    },
+    "epics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/epic"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer": {
+      "enum": ["experience", "intelligence", "orchestration", "platform", "unclassified"]
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "adoId": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "testId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "description": "Canonical identifier for exactly one test case. Range expressions must be expanded before storage.",
+      "not": {
+        "pattern": "^(?:[A-Za-z][A-Za-z0-9._]*[ _-]?)?\\d+[A-Za-z]?\\s*[-–—]\\s*(?:[A-Za-z][A-Za-z0-9._]*[ _-]?)?\\d+[A-Za-z]?$"
+      }
+    },
+    "testIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Ordered, de-duplicated identifiers of individual test cases that verify this work item.",
+      "items": {
+        "$ref": "#/$defs/testId"
+      }
+    },
+    "sourceId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "sourceStatus": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "sourceDueDate": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "sourceNotes": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "sourceCategory": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "stateMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["New", "Active", "Resolved", "Closed", "Removed"],
+      "properties": {
+        "New": { "$ref": "#/$defs/stateLabels" },
+        "Active": { "$ref": "#/$defs/stateLabels" },
+        "Resolved": { "$ref": "#/$defs/stateLabels" },
+        "Closed": { "$ref": "#/$defs/stateLabels" },
+        "Removed": { "$ref": "#/$defs/stateLabels" }
+      }
+    },
+    "stateLabels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(?::[a-z][a-z0-9-]*)?$"
+      }
+    },
+    "epic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "outcome", "layer", "evidence", "features"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[1-9][0-9]*$"
+        },
+        "tier": {
+          "const": "epic"
+        },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "outcome": { "$ref": "#/$defs/nonEmptyString" },
+        "layer": { "$ref": "#/$defs/layer" },
+        "ado_id": { "$ref": "#/$defs/adoId" },
+        "source_id": { "$ref": "#/$defs/sourceId" },
+        "status": { "$ref": "#/$defs/sourceStatus" },
+        "due_date": { "$ref": "#/$defs/sourceDueDate" },
+        "notes": { "$ref": "#/$defs/sourceNotes" },
+        "category": { "$ref": "#/$defs/sourceCategory" },
+        "evidence": { "$ref": "#/$defs/evidence" },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/feature"
+          }
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "layer", "summary", "evidence", "stories"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[1-9][0-9]*-F[1-9][0-9]*$"
+        },
+        "tier": {
+          "const": "feature"
+        },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "layer": { "$ref": "#/$defs/layer" },
+        "service": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "phase": { "$ref": "#/$defs/phase" },
+        "gated": { "$ref": "#/$defs/nonEmptyString" },
+        "summary": { "$ref": "#/$defs/nonEmptyString" },
+        "evidence": { "$ref": "#/$defs/evidence" },
+        "ado_id": { "$ref": "#/$defs/adoId" },
+        "source_id": { "$ref": "#/$defs/sourceId" },
+        "status": { "$ref": "#/$defs/sourceStatus" },
+        "due_date": { "$ref": "#/$defs/sourceDueDate" },
+        "notes": { "$ref": "#/$defs/sourceNotes" },
+        "category": { "$ref": "#/$defs/sourceCategory" },
+        "test_ids": { "$ref": "#/$defs/testIds" },
+        "github_issue": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/story"
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "layer", "acceptance_criteria", "evidence"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[1-9][0-9]*-F[1-9][0-9]*-S[1-9][0-9]*$"
+        },
+        "tier": {
+          "const": "story"
+        },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "layer": { "$ref": "#/$defs/layer" },
+        "service": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "phase": { "$ref": "#/$defs/phase" },
+        "data_carrying": {
+          "type": "boolean"
+        },
+        "summary": { "$ref": "#/$defs/nonEmptyString" },
+        "source_id": { "$ref": "#/$defs/sourceId" },
+        "status": { "$ref": "#/$defs/sourceStatus" },
+        "due_date": { "$ref": "#/$defs/sourceDueDate" },
+        "notes": { "$ref": "#/$defs/sourceNotes" },
+        "category": { "$ref": "#/$defs/sourceCategory" },
+        "test_ids": { "$ref": "#/$defs/testIds" },
+        "user_story": { "$ref": "#/$defs/nonEmptyString" },
+        "value_driver": { "$ref": "#/$defs/valueDriver" },
+        "data_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/dataRequirement"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "valueDriver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pillars", "impact"],
+      "properties": {
+        "pillars": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^V[1-9][0-9]*$"
+          }
+        },
+        "impact": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "dataRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "signal", "current", "target", "phase_to_close"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^DR-[A-Z0-9]+-[0-9]+[a-z]?$"
+        },
+        "signal": { "$ref": "#/$defs/nonEmptyString" },
+        "current": { "$ref": "#/$defs/currentState" },
+        "target": { "$ref": "#/$defs/targetState" },
+        "phase_to_close": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "currentState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "method", "access", "gap_class"],
+      "properties": {
+        "verdict": {
+          "enum": ["ATTESTED", "BLOCKED", "CANDIDATE", "DERIVED", "GOVERNED", "INFERABLE", "PARTIAL"]
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^P[0-9]+$"
+        },
+        "access": { "$ref": "#/$defs/nonEmptyString" },
+        "gap_class": {
+          "enum": ["absent", "access", "inferable", "n/a"]
+        }
+      }
+    },
+    "targetState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "access"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "pattern": "^P[0-9]+$"
+        },
+        "access": { "$ref": "#/$defs/nonEmptyString" },
+        "enabler": { "$ref": "#/$defs/nonEmptyString" },
+        "owner": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  }
+}
